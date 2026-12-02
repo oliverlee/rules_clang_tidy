@@ -1,3 +1,4 @@
+load("@rules_shell//shell:sh_library.bzl", "sh_library")
 load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
 load(
     "@local_workspace_directories//:defs.bzl",
