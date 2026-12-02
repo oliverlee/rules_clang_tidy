@@ -26,7 +26,7 @@ BAZEL_EXTERNAL_DIRECTORY = "{external_dir}"
 BUILD_WORKSPACE_DIRECTORY = "{workspace_root}"
 """.format(
             external_dir = str(rctx.path(".").realpath).removesuffix("/" + rctx.name),
-            workspace_root = rctx.workspace_root,
+            workspace_root = rctx.path(Label("//:WORKSPACE.bazel")).dirname,
         ),
         executable = False,
     )

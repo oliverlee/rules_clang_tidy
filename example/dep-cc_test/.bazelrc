@@ -1,5 +1,3 @@
-common --enable_bzlmod=false
-
 # older Bazel versions may not support --experimental_convenience_symlinks
 build --symlink_prefix=/
 

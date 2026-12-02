@@ -7,6 +7,8 @@ multiple times to a header when running on multiple targets.
 load("@bazel_skylib//lib:shell.bzl", "shell")
 load("@bazel_skylib//lib:versions.bzl", "versions")
 load("@local_bazel_version//:bazel_version.bzl", "BAZEL_VERSION")
+load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
 load("//private:functional.bzl", fn = "functional")
 load(":aspects.bzl", "check")
 
@@ -324,7 +326,7 @@ def apply_fixes(
     #
     # https://github.com/bazelbuild/bazel/issues/6842
     # https://github.com/bazelbuild/bazel/issues/14294
-    native.sh_test(
+    sh_test(
         name = name + ".dummy",
         srcs = [Label("//private:true.bash")],
         data = deps,

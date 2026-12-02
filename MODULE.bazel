@@ -3,6 +3,93 @@ module(
     version = "0.0.0",
 )
 
-bazel_dep(name = "bazel_skylib", version = "1.7.1")
-bazel_dep(name = "rules_cc", version = "0.1.1")
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "rules_cc", version = "0.2.17")
 bazel_dep(name = "rules_shell", version = "0.6.1")
+
+bazel_dep(
+    name = "buildifier_prebuilt",
+    version = "7.1.2",
+    dev_dependency = True,
+)
+bazel_dep(
+    name = "rules_multirun",
+    version = "0.9.0",
+    dev_dependency = True,
+)
+bazel_dep(
+    name = "toolchains_llvm",
+    version = "1.6.0",
+    dev_dependency = True,
+)
+
+buildifier_prebuilt = use_extension(
+    "@buildifier_prebuilt//:defs.bzl",
+    "buildifier_prebuilt_deps_extension",
+    dev_dependency = True,
+)
+use_repo(buildifier_prebuilt, "buildifier_prebuilt_toolchains")
+
+register_toolchains(
+    "@buildifier_prebuilt_toolchains//:all",
+    dev_dependency = True,
+)
+
+llvm = use_extension(
+    "@toolchains_llvm//toolchain/extensions:llvm.bzl",
+    "llvm",
+    dev_dependency = True,
+)
+llvm.toolchain(llvm_version = "17.0.6")
+use_repo(llvm, "llvm_toolchain")
+
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_file(
+    name = "shfmt",
+    executable = True,
+    integrity = "sha256-2ZsGUGruKskRPa7DBJki5w3Iz/uEZY465RLGpsvhAbY=",
+    url = "https://github.com/mvdan/sh/releases/download/v3.9.0/shfmt_v3.9.0_linux_amd64",
+)
+
+local_workspace_directories = use_repo_rule(
+    "//private:local_workspace_directories.bzl",
+    "local_workspace_directories",
+)
+
+local_workspace_directories(name = "local_workspace_directories")
+
+local_bazel_version = use_repo_rule("//private:local_bazel_version.bzl", "local_bazel_version")
+
+local_bazel_version(name = "local_bazel_version")
+
+local_workspace_status = use_repo_rule(
+    "//private:local_workspace_status.bzl",
+    "local_workspace_status",
+)
+
+local_workspace_status(name = "local_clang_tidy_workspace_status")
+
+local_workspace_status(
+    name = "local_example_misc-unused",
+    find_expr = "-type f",
+    root_relpath = "example/misc-unused",
+)
+
+local_workspace_status(
+    name = "local_example_dep-cc_test",
+    find_expr = "-type f",
+    root_relpath = "example/dep-cc_test",
+)
+
+local_workspace_status(
+    name = "local_example_shared-source",
+    find_expr = "-type f",
+    root_relpath = "example/shared-source",
+)
+
+local_workspace_status(
+    name = "local_example_hermetic-toolchain",
+    find_expr = "-type f",
+    root_relpath = "example/hermetic-toolchain",
+)
