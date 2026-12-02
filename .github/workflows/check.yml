@@ -30,31 +30,34 @@ jobs:
       matrix:
         include:
           - bazel: latest
+            clang: 17
+            os: ubuntu-latest
+          - bazel: latest
             clang: 18
             os: macos-latest
           - bazel: latest
             clang: 18
             os: ubuntu-latest
-          - bazel: latest
-            clang: 17
-            os: ubuntu-latest
-          - bazel: latest
-            clang: 16
-            os: ubuntu-latest
-          - bazel: latest
-            clang: 15
-            os: ubuntu-latest
-          - bazel: latest
-            clang: 14
-            os: ubuntu-latest
-          - bazel: 7.x
+          - bazel: 5.x
             clang: 18
             os: ubuntu-latest
           - bazel: 6.x
             clang: 18
             os: ubuntu-latest
-          - bazel: 5.x
+          - bazel: 7.x
             clang: 18
+            os: ubuntu-latest
+          - bazel: latest
+            clang: 19
+            os: ubuntu-latest
+          - bazel: latest
+            clang: 20
+            os: ubuntu-latest
+          - bazel: latest
+            clang: 21
+            os: ubuntu-latest
+          - bazel: latest
+            clang: 22
             os: ubuntu-latest
 
     runs-on: ${{ matrix.os }}
