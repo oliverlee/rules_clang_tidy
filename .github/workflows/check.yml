@@ -38,12 +38,6 @@ jobs:
           - bazel: latest
             clang: 18
             os: ubuntu-latest
-          - bazel: 5.x
-            clang: 18
-            os: ubuntu-latest
-          - bazel: 6.x
-            clang: 18
-            os: ubuntu-latest
           - bazel: 7.x
             clang: 18
             os: ubuntu-latest
