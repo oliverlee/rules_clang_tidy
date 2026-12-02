@@ -18,7 +18,7 @@ common --registry=https://bcr.bazel.build
 # //:MODULE.bazel
 bazel_dep(
     name = "rules_clang_tidy",
-    version = "0.0.0",
+    version = "0.1.0",
     dev_dependency = True
 )
 ```
