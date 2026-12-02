@@ -45,13 +45,11 @@ tidy_test(
 tidy_test(
     name = "fix_rule_test",
     example_external = "misc-unused",
-    timeout = "moderate",
 )
 
 tidy_test(
     name = "fix_desired-deps_test",
     example_external = "dep-cc_test",
-    timeout = "moderate",
 )
 
 tidy_test(
