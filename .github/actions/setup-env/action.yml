@@ -8,30 +8,22 @@ runs:
   using: "composite"
   steps:
 
-    - name: install libtinfo5
-      if: runner.os == 'Linux'
-      shell: bash
-      run: |
-        # this is required by the hermetic llvm 16 toolchain
-        sudo apt-get install -y libtinfo5
-
     - name: install clang-${{ inputs.clang }}
       if: runner.os == 'Linux'
       shell: bash
       run: |
-        set -x
-
-        wget https://apt.llvm.org/llvm.sh
-        chmod +x llvm.sh
-        sudo ./llvm.sh ${{ inputs.clang }}
+        set -euxo pipefail
+        clang_version="${{ inputs.clang }}"
+        sudo apt-get update
         sudo apt-get install -y \
-          clang-tidy-${{ inputs.clang }} \
-          clang-tools-${{ inputs.clang }} \
-          libc++-${{ inputs.clang }}-dev
+          "clang-${clang_version}" \
+          "clang-tidy-${clang_version}" \
+          "clang-tools-${clang_version}" \
+          "libc++-${clang_version}-dev"
 
-        sudo ln -sf $(which clang-${{ inputs.clang }}) /usr/bin/clang
-        sudo ln -sf $(which clang-tidy-${{ inputs.clang }}) /usr/bin/clang-tidy
-        sudo ln -sf $(which clang-apply-replacements-${{ inputs.clang }}) \
+        sudo ln -sf "$(command -v "clang-${clang_version}")" /usr/bin/clang
+        sudo ln -sf "$(command -v "clang-tidy-${clang_version}")" /usr/bin/clang-tidy
+        sudo ln -sf "$(command -v "clang-apply-replacements-${clang_version}")" \
           /usr/bin/clang-apply-replacements
 
         clang --version

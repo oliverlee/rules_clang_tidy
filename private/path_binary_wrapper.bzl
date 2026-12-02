@@ -3,6 +3,7 @@ Defines a binary target for a binary in PATH.
 """
 
 load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 
 def path_binary_wrapper(
         name = None,
@@ -21,7 +22,7 @@ def path_binary_wrapper(
         visibility = ["//visibility:private"],
     )
 
-    native.sh_binary(
+    sh_binary(
         name = name,
         srcs = ["gen-" + name],
     )

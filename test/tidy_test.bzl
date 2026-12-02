@@ -2,6 +2,8 @@
 macro/rule to test ClangTidy aspects and rules
 """
 
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
 def tidy_test(
         name = None,
         srcs = None,
@@ -26,7 +28,7 @@ def tidy_test(
         "//private:files",
     ] + kwargs.setdefault("data", [])
 
-    native.sh_test(
+    sh_test(
         name = name,
         srcs = srcs,
         env = env,

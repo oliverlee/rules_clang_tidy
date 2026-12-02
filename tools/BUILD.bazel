@@ -1,6 +1,7 @@
 load("@buildifier_prebuilt//:rules.bzl", "buildifier")
 load("@local_workspace_directories//:defs.bzl", "BUILD_WORKSPACE_DIRECTORY")
 load("@rules_multirun//:defs.bzl", "multirun")
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 
 buildifier(
     name = "buildifier.check",

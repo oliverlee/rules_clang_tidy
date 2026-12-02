@@ -4,6 +4,7 @@ load(
     "BAZEL_EXTERNAL_DIRECTORY",
     "BUILD_WORKSPACE_DIRECTORY",
 )
+load("@rules_shell//shell:sh_library.bzl", "sh_library")
 load(":tidy_test.bzl", "tidy_test")
 
 expand_template(

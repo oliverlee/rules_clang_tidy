@@ -6,6 +6,9 @@ function override_externals
   function override_repository
   {
     local external="${1#$BAZEL_EXTERNAL_DIRECTORY/}"
+    if [[ $external == "rules_python~" ]]; then
+      return
+    fi
     echo "build --override_repository=$external=$1"
   }
 
@@ -62,6 +65,7 @@ function fix_setup
 
   cp -r "$BUILD_WORKSPACE_DIRECTORY/$1" temp
 
+  echo "common --override_module=rules_clang_tidy=$BUILD_WORKSPACE_DIRECTORY" >> "$test_bazelrc"
   echo "common --override_repository=rules_clang_tidy=$BUILD_WORKSPACE_DIRECTORY" >> "$test_bazelrc"
 
   cd temp

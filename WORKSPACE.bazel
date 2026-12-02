@@ -11,6 +11,49 @@ http_archive(
     ],
 )
 
+# Expose rules_shell for legacy WORKSPACE-based consumers.
+http_archive(
+    name = "rules_shell",
+    sha256 = "e6b87c89bd0b27039e3af2c5da01147452f240f75d505f5b6880874f31036307",
+    strip_prefix = "rules_shell-0.6.1",
+    urls = [
+        "https://mirror.bazel.build/github.com/bazelbuild/rules_shell/releases/download/v0.6.1/rules_shell-v0.6.1.tar.gz",
+        "https://github.com/bazelbuild/rules_shell/releases/download/v0.6.1/rules_shell-v0.6.1.tar.gz",
+    ],
+)
+
+http_archive(
+    name = "bazel_features",
+    sha256 = "07271d0f6b12633777b69020c4cb1eb67b1939c0cf84bb3944dc85cc250c0c01",
+    strip_prefix = "bazel_features-1.38.0",
+    url = "https://github.com/bazel-contrib/bazel_features/releases/download/v1.38.0/bazel_features-v1.38.0.tar.gz",
+)
+
+load("@bazel_features//:deps.bzl", "bazel_features_deps")
+
+bazel_features_deps()
+
+http_archive(
+    name = "rules_cc",
+    sha256 = "283fa1cdaaf172337898749cf4b9b1ef5ea269da59540954e51fba0e7b8f277a",
+    strip_prefix = "rules_cc-0.2.17",
+    url = "https://github.com/bazelbuild/rules_cc/releases/download/0.2.17/rules_cc-0.2.17.tar.gz",
+)
+
+load("@rules_cc//cc:extensions.bzl", "compatibility_proxy_repo")
+
+compatibility_proxy_repo()
+
+load(
+    "@rules_shell//shell:repositories.bzl",
+    "rules_shell_dependencies",
+    "rules_shell_toolchains",
+)
+
+rules_shell_dependencies()
+
+rules_shell_toolchains()
+
 http_archive(
     name = "buildifier_prebuilt",
     sha256 = "481f220bee90024f4e63d3e516a5e708df9cd736170543ceab334064fa773f41",
@@ -67,7 +110,7 @@ load("@toolchains_llvm//toolchain:rules.bzl", "llvm_toolchain")
 
 llvm_toolchain(
     name = "llvm_toolchain",
-    llvm_version = "16.0.0",
+    llvm_version = "17.0.6",
 )
 
 # Skip toolchain registration as this isn't used directly. We define the

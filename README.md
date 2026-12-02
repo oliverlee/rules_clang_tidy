@@ -47,6 +47,14 @@ http_repository(
 load("@rules_clang_tidy//:dependencies.bzl", "rules_clang_tidy_dependencies")
 
 rules_clang_tidy_dependencies()
+
+load("@bazel_features//:deps.bzl", "bazel_features_deps")
+
+bazel_features_deps()
+
+load("@rules_cc//cc:extensions.bzl", "compatibility_proxy_repo")
+
+compatibility_proxy_repo()
 ```
 
 </details>
@@ -182,5 +190,5 @@ build --@rules_clang_tidy//:clang-apply-replacements=@llvm18//:clang-apply-repla
 
 ## Requirements
 
-- Bazel 5.x
-- ClangTidy ?? (at least 14?)
+- Bazel 7.1.0 or newer.
+- Clang-Tidy 17–22 are tested.

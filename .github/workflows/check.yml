@@ -30,31 +30,31 @@ jobs:
       matrix:
         include:
           - bazel: latest
+            clang: 17
+            os: ubuntu-latest
+          - bazel: latest
             clang: 18
             os: macos-latest
           - bazel: latest
             clang: 18
             os: ubuntu-latest
-          - bazel: latest
-            clang: 17
-            os: ubuntu-latest
-          - bazel: latest
-            clang: 16
-            os: ubuntu-latest
-          - bazel: latest
-            clang: 15
-            os: ubuntu-latest
-          - bazel: latest
-            clang: 14
-            os: ubuntu-latest
           - bazel: 7.x
             clang: 18
             os: ubuntu-latest
-          - bazel: 6.x
+          - bazel: 8.x
             clang: 18
             os: ubuntu-latest
-          - bazel: 5.x
-            clang: 18
+          - bazel: latest
+            clang: 19
+            os: ubuntu-latest
+          - bazel: latest
+            clang: 20
+            os: ubuntu-latest
+          - bazel: latest
+            clang: 21
+            os: ubuntu-latest
+          - bazel: latest
+            clang: 22
             os: ubuntu-latest
 
     runs-on: ${{ matrix.os }}
@@ -69,7 +69,7 @@ jobs:
 
       - name: run clang-tidy
         env:
-          USE_BAZEL_VERION: ${{ matrix.bazel }}
+          USE_BAZEL_VERSION: ${{ matrix.bazel }}
         run: |
           bazel test //test:check_misc-unused_test
 
