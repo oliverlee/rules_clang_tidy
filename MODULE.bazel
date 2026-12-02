@@ -47,6 +47,7 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
 
 http_file(
     name = "shfmt",
+    dev_dependency = True,
     executable = True,
     integrity = "sha256-2ZsGUGruKskRPa7DBJki5w3Iz/uEZY465RLGpsvhAbY=",
     url = "https://github.com/mvdan/sh/releases/download/v3.9.0/shfmt_v3.9.0_linux_amd64",
@@ -72,24 +73,28 @@ local_workspace_status(name = "local_clang_tidy_workspace_status")
 
 local_workspace_status(
     name = "local_example_misc-unused",
+    dev_dependency = True,
     find_expr = "-type f",
     root_relpath = "example/misc-unused",
 )
 
 local_workspace_status(
     name = "local_example_dep-cc_test",
+    dev_dependency = True,
     find_expr = "-type f",
     root_relpath = "example/dep-cc_test",
 )
 
 local_workspace_status(
     name = "local_example_shared-source",
+    dev_dependency = True,
     find_expr = "-type f",
     root_relpath = "example/shared-source",
 )
 
 local_workspace_status(
     name = "local_example_hermetic-toolchain",
+    dev_dependency = True,
     find_expr = "-type f",
     root_relpath = "example/hermetic-toolchain",
 )
