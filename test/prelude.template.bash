@@ -6,6 +6,9 @@ function override_externals
   function override_repository
   {
     local external="${1#$BAZEL_EXTERNAL_DIRECTORY/}"
+    if [[ $external == "rules_python~" ]]; then
+      return
+    fi
     echo "build --override_repository=$external=$1"
   }
 
