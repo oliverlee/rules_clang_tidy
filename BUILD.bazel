@@ -1,6 +1,6 @@
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 load("//private:extra_options_flag.bzl", "extra_options_flag")
 load("//private:path_binary_wrapper.bzl", "path_binary_wrapper")
-load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 
 package(default_visibility = ["//visibility:public"])
 

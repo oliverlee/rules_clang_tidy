@@ -29,6 +29,7 @@ load(
 )
 
 rules_shell_dependencies()
+
 rules_shell_toolchains()
 
 http_archive(
