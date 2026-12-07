@@ -66,7 +66,6 @@ function fix_setup
   cp -r "$BUILD_WORKSPACE_DIRECTORY/$1" temp
 
   echo "common --override_module=rules_clang_tidy=$BUILD_WORKSPACE_DIRECTORY" >> "$test_bazelrc"
-  echo "common --override_repository=rules_clang_tidy=$BUILD_WORKSPACE_DIRECTORY" >> "$test_bazelrc"
 
   cd temp
 }

@@ -6,8 +6,6 @@ to enable or disable checks as aspect arguments.
 
 ## usage
 
-<details open><summary>MODULE</summary>
-
 ```starlark
 # //:.bazelrc
 common --registry=https://raw.githubusercontent.com/digiboys/bazel-registry/main
@@ -22,42 +20,6 @@ bazel_dep(
     dev_dependency = True
 )
 ```
-
-</details>
-
-<details><summary>WORKSPACE</summary>
-
-```starlark
-# //:WORKSPACE.bazel
-load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_repository")
-
-RULES_CLANG_TIDY_COMMIT = ...
-
-http_repository(
-    name = "rules_clang_tidy",
-    integrity = ...,
-    strip_prefix = "rules_clang_tidy-{commit}".format(
-        commit = RULES_CLANG_TIDY_COMMIT,
-    ),
-    url = "https://github.com/oliverlee/rules_clang_tidy/archive/{commit}.tar.gz".format(
-        commit = RULES_CLANG_TIDY_COMMIT,
-    ),
-)
-
-load("@rules_clang_tidy//:dependencies.bzl", "rules_clang_tidy_dependencies")
-
-rules_clang_tidy_dependencies()
-
-load("@bazel_features//:deps.bzl", "bazel_features_deps")
-
-bazel_features_deps()
-
-load("@rules_cc//cc:extensions.bzl", "compatibility_proxy_repo")
-
-compatibility_proxy_repo()
-```
-
-</details>
 
 ```starlark
 # //:.bazelrc
