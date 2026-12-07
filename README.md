@@ -6,8 +6,6 @@ to enable or disable checks as aspect arguments.
 
 ## usage
 
-<details open><summary>MODULE</summary>
-
 ```starlark
 # //:.bazelrc
 common --registry=https://raw.githubusercontent.com/digiboys/bazel-registry/main
@@ -22,8 +20,6 @@ bazel_dep(
     dev_dependency = True
 )
 ```
-
-</details>
 
 ```starlark
 # //:.bazelrc
