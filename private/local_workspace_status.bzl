@@ -2,9 +2,6 @@
 Determines the workspace status used as an input to `apply_fixes` rules.
 """
 
-# we can't load @bazel_skylib yet since this bzl file is loaded in
-# dependencies.bzl (which is responsible for loading @bazel_skylib)
-
 # https://github.com/bazelbuild/bazel-skylib/blob/652c8f0b2817daaa2570b7a3b2147643210f7dc7/lib/versions.bzl
 
 def _extract_version_number(bazel_version):
